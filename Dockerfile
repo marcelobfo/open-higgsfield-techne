@@ -11,7 +11,7 @@ RUN apk add --no-cache ca-certificates wget
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000 DATA_DIR=/data HF_API_BASE_URL=https://api.higgsfield.ai NEXT_PUBLIC_SITE_URL=https://higgsfield.technedigital.com.br PUBLIC_BASE_URL=https://higgsfield.technedigital.com.br
 COPY --from=build /app ./
-COPY gateway.js start.sh ./
+COPY gateway.cjs start.sh ./
 RUN chmod +x start.sh && mkdir -p /data/uploads
 VOLUME ["/data"]
 EXPOSE 3000
